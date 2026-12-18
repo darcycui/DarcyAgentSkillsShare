@@ -1,0 +1,111 @@
+<mxfile host="Electron">
+  <diagram id="m03-layers" name="CCenter 分层架构">
+    <mxGraphModel dx="1990" dy="1165" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="1560" pageHeight="1000" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;fontColor=#1f2d3d" value="CCenter 分层架构" vertex="1">
+          <mxGeometry height="36" width="1240" x="40" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#78909c" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;自上而下的分层依赖：接入 → 协议 → 服务 → 运行时能力 → 平台基础设施&lt;/font&gt;" vertex="1">
+          <mxGeometry height="24" width="1240" x="40" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" parent="1" style="swimlane;html=1;startSize=36;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;rounded=1;arcSize=2;fontSize=16;fontStyle=1;align=left;spacingLeft=18;verticalAlign=middle;container=1;collapsible=0" value="① 接入层　Access Layer" vertex="1">
+          <mxGeometry height="120" width="1240" x="40" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="l1a" parent="l1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1976d2;strokeWidth=1.5;arcSize=8;fontSize=14;fontColor=#0d47a1" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;CarCCenterManager&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5c6bc0&quot;&gt;CCenterSDK · 客户端接入&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="400" x="180" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l1b" parent="l1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1976d2;strokeWidth=1.5;arcSize=8;fontSize=14;fontColor=#0d47a1" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;CarHostPluginManager&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5c6bc0&quot;&gt;OperatorSDK · 运营侧接入&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="400" x="660" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" parent="1" style="swimlane;html=1;startSize=36;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;rounded=1;arcSize=2;fontSize=16;fontStyle=1;align=left;spacingLeft=18;verticalAlign=middle;container=1;collapsible=0" value="② 协议层　Contract Layer" vertex="1">
+          <mxGeometry height="120" width="1240" x="40" y="276" as="geometry" />
+        </mxCell>
+        <mxCell id="l2a" parent="l2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#f57c00;strokeWidth=1.5;arcSize=8;fontSize=13;fontColor=#e65100" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;ICarCCenter.aidl&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b26a00&quot;&gt;服务调用接口&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="340" x="60" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l2b" parent="l2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#f57c00;strokeWidth=1.5;arcSize=8;fontSize=13;fontColor=#e65100" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;ICarCCenterListener.aidl&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b26a00&quot;&gt;结果回调接口&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="340" x="450" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l2c" parent="l2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#f57c00;strokeWidth=1.5;arcSize=8;fontSize=13;fontColor=#e65100" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;RemoteInvocation · RetCode&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b26a00&quot;&gt;调用封装 · 错误码&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="340" x="840" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" parent="1" style="swimlane;html=1;startSize=36;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;rounded=1;arcSize=2;fontSize=16;fontStyle=1;align=left;spacingLeft=18;verticalAlign=middle;container=1;collapsible=0" value="③ 服务层　Service Layer" vertex="1">
+          <mxGeometry height="120" width="1240" x="40" y="452" as="geometry" />
+        </mxCell>
+        <mxCell id="l3a" parent="l3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#43a047;strokeWidth=1.5;arcSize=8;fontSize=14;fontColor=#1b5e20" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;CCenterService&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#4c8c4a&quot;&gt;生命周期管理&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="400" x="180" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l3b" parent="l3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#43a047;strokeWidth=1.5;arcSize=8;fontSize=14;fontColor=#1b5e20" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;CCenterServiceImpl&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#4c8c4a&quot;&gt;协议分发 · 会话管理&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="400" x="660" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" parent="1" style="swimlane;html=1;startSize=36;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;rounded=1;arcSize=2;fontSize=16;fontStyle=1;align=left;spacingLeft=18;verticalAlign=middle;container=1;collapsible=0" value="④ 运行时能力层　Runtime Capability Layer" vertex="1">
+          <mxGeometry height="120" width="1240" x="40" y="628" as="geometry" />
+        </mxCell>
+        <mxCell id="l4a" parent="l4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7e57c2;strokeWidth=1.5;arcSize=8;fontSize=13;fontColor=#4527a0" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;PluginContainer&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#6a5aa0&quot;&gt;插件容器&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="212" x="30" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l4b" parent="l4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7e57c2;strokeWidth=1.5;arcSize=8;fontSize=13;fontColor=#4527a0" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;LuaScriptManager&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#6a5aa0&quot;&gt;Lua 脚本引擎&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="212" x="272" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l4c" parent="l4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7e57c2;strokeWidth=1.5;arcSize=8;fontSize=13;fontColor=#4527a0" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;SdkHub&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#6a5aa0&quot;&gt;SDK 能力枢纽&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="212" x="514" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l4d" parent="l4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7e57c2;strokeWidth=1.5;arcSize=8;fontSize=13;fontColor=#4527a0" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;AtomAbilityHandler&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#6a5aa0&quot;&gt;原子能力分发&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="212" x="756" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l4e" parent="l4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7e57c2;strokeWidth=1.5;arcSize=8;fontSize=13;fontColor=#4527a0" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;CCenterPowerManager&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#6a5aa0&quot;&gt;电源 / 唤醒&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="212" x="998" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" parent="1" style="swimlane;html=1;startSize=36;fillColor=#eceff1;strokeColor=#455a64;strokeWidth=2;rounded=1;arcSize=2;fontSize=16;fontStyle=1;fontColor=#263238;align=left;spacingLeft=18;verticalAlign=middle;container=1;collapsible=0" value="⑤ 平台与基础设施层　Platform &amp; Infrastructure" vertex="1">
+          <mxGeometry height="120" width="1240" x="40" y="804" as="geometry" />
+        </mxCell>
+        <mxCell id="l5a" parent="l5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#607d8b;strokeWidth=1.5;arcSize=8;fontSize=12;fontColor=#263238" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;HQCarControlManager&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#607d8b&quot;&gt;车控平台&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="178" x="26" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l5b" parent="l5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#607d8b;strokeWidth=1.5;arcSize=8;fontSize=12;fontColor=#263238" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;HQTspManager&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#607d8b&quot;&gt;TSP 云服务&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="178" x="228" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l5c" parent="l5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#607d8b;strokeWidth=1.5;arcSize=8;fontSize=12;fontColor=#263238" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;MMKV&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#607d8b&quot;&gt;键值存储&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="178" x="430" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l5d" parent="l5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#607d8b;strokeWidth=1.5;arcSize=8;fontSize=12;fontColor=#263238" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;DataGather&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#607d8b&quot;&gt;数据采集&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="178" x="632" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l5e" parent="l5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#607d8b;strokeWidth=1.5;arcSize=8;fontSize=12;fontColor=#263238" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Sentry&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#607d8b&quot;&gt;异常上报&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="178" x="834" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="l5f" parent="l5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#607d8b;strokeWidth=1.5;arcSize=8;fontSize=12;fontColor=#263238" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b style=&quot;&quot;&gt;线程池 / 日志&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#607d8b&quot;&gt;执行与观测&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="178" x="1036" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="l1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#546e7a;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=12;fontColor=#455a64" target="l2" value="调用 AIDL 接口">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="l2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#546e7a;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=12;fontColor=#455a64" target="l3" value="绑定服务 · 跨进程调用">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="l3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#546e7a;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=12;fontColor=#455a64" target="l4" value="调度运行时能力">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="l4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#546e7a;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=12;fontColor=#455a64" target="l5" value="依赖平台封装">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="l4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=8 6;strokeColor=#b85450;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fillColor=#f8cecc;" target="l2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1400" y="688" />
+              <mxPoint x="1400" y="336" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fb_label" parent="1" style="text;html=1;strokeColor=#b85450;fillColor=#f8cecc;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;结果回调&lt;/font&gt;" vertex="1">
+          <mxGeometry height="28" width="131" x="1408" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#90a4ae" value="实线箭头：自上而下的调用 / 依赖方向　·　红色虚线：运行时结果回传契约层（listener 回调）" vertex="1">
+          <mxGeometry height="24" width="1000" x="40" y="944" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
