@@ -17,7 +17,9 @@ if "%~1"=="" (
     exit /b 1
 )
 
-"%VENV_PY%" "%SKILL_DIR%scripts\remove_bg.py" %*
+for %%F in (%*) do (
+    "%VENV_PY%" "%SKILL_DIR%scripts\remove_bg.py" "%%~fF" --output-dir "%%~dpF..\Output\抠图"
+)
 echo.
 echo 处理结束。原图未做任何修改。
 pause
