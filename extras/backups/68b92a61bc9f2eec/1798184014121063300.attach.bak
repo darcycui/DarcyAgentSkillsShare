@@ -1,0 +1,8 @@
+# Global Rules
+
+## Language
+
+- From now on (this session and all future sessions), reply to the user in Chinese unless the user explicitly requests another language.
+- Git commit messages must be written in English.
+- All AI-generated documents (including but not limited to Markdown documents, plans, reports, READMEs), code comments/docstrings, and skills (SKILL.md and supporting documentation) must be written in Chinese unless the user explicitly requests another language.
+- Code identifiers (variable names, function names, API names, commands, proper nouns, etc.) keep their native English/technical form.

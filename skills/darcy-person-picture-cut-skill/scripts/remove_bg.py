@@ -38,8 +38,8 @@ def _same_path(first: Path, second: Path) -> bool:
 
 
 def default_output_dir() -> Path:
-    """默认输出目录：当前工作目录的父目录下的 Output\\抠图。"""
-    return Path.cwd().parent / "Output" / "抠图"
+    """默认输出目录：当前工作目录下的 Output。"""
+    return Path.cwd() / "Output"
 
 
 def build_output_path(
@@ -48,7 +48,7 @@ def build_output_path(
     suffix: str,
     force: bool,
 ) -> Path:
-    """计算输出路径：默认写到当前工作目录父目录的 Output\\抠图，加后缀，重名追加序号，绝不返回输入路径。"""
+    """计算输出路径：默认写到当前工作目录下的 Output，加后缀，重名追加序号，绝不返回输入路径。"""
     directory = Path(output_dir) if output_dir is not None else default_output_dir()
     base = f"{input_path.stem}{suffix}"
     index = 1
@@ -171,7 +171,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--output-dir",
         type=Path,
         default=None,
-        help="输出目录（默认：当前工作目录的父目录\\Output\\抠图）",
+        help="输出目录（默认：当前工作目录下的 Output）",
     )
     parser.add_argument(
         "--model",

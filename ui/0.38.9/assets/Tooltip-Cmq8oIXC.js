@@ -1,0 +1,1 @@
+import{t as e}from"./useTooltip-BcdhhUFq.js";import{t}from"./vendor-react-b2NgTULZ.js";var n=t();function r({children:t,content:r,side:i,followCursor:a,delay:o,block:s}){let{handlers:c,tip:l}=e({content:r,side:i,followCursor:a,delay:o});return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)(`span`,{className:s?`block`:void 0,"data-tip":r?``:void 0,...c,children:t}),l]})}export{r as t};

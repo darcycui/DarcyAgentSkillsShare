@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{i as t}from"./vendor-react-b2NgTULZ.js";var n=e(t(),1);function r(e,t=1){let[r,i]=(0,n.useState)(0);return[(0,n.useCallback)(n=>{if(!n||typeof ResizeObserver>`u`)return;let r=new ResizeObserver(()=>i(Math.floor(n[e]/t)*t));return r.observe(n),()=>r.disconnect()},[e,t]),r]}export{r as t};

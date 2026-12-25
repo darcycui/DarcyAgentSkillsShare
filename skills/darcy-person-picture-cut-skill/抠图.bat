@@ -18,7 +18,7 @@ if "%~1"=="" (
 )
 
 for %%F in (%*) do (
-    "%VENV_PY%" "%SKILL_DIR%scripts\remove_bg.py" "%%~fF" --output-dir "%%~dpF..\Output\抠图"
+    "%VENV_PY%" "%SKILL_DIR%scripts\remove_bg.py" "%%~fF" --output-dir "%SKILL_DIR%Output"
 )
 echo.
 echo 处理结束。原图未做任何修改。
