@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Data tables for palette.py and scaffold_theme.py: palette archetypes and design directions.
+
+Edit this file to add your own archetypes or directions. Hue numbers are OKLCH
+degrees (red ~29, orange ~55, amber ~80, yellow ~105, green ~145, teal ~190,
+blue ~265, purple ~300, magenta ~330, rose ~5).
+"""
+
+# neutral = (hue, chroma). A small chroma gives a tinted neutral; 0.002 is almost pure gray.
+# common=True marks accents in the families generic AI output over-uses (blue, indigo,
+# purple, green, teal, cyan). They are kept for when a brand needs them, each one paired
+# with a distinctive neutral so the result still reads as designed.
+ARCHETYPES = [
+    dict(id="vermilion-paper", accent="#D4452B", neutral=(80, 0.012), tertiary=100,
+         moods=["editorial", "bold", "warm", "print"], dark_first=False, common=False,
+         note="Warm off-white paper with a vermilion that behaves like a rubber stamp: one heading rule, one primary action."),
+    dict(id="oxblood-bone", accent="#85212F", neutral=(75, 0.010), tertiary=65,
+         moods=["refined", "literary", "serious", "calm"], dark_first=False, common=False,
+         note="Deep wine red on bone. Quiet and grown-up; works with serif headings."),
+    dict(id="ochre-graphite", accent="#B7791F", neutral=(255, 0.008), tertiary=35,
+         moods=["utilitarian", "craft", "tools", "grounded"], dark_first=False, common=False,
+         note="Cool graphite neutrals with a warm ochre accent. The temperature contrast does the work."),
+    dict(id="clay-sand", accent="#B2543A", neutral=(72, 0.016), tertiary=118,
+         moods=["earthy", "warm", "calm", "human"], dark_first=False, common=False,
+         note="Terracotta on sand with an olive supporting tone. Friendly without being childish."),
+    dict(id="rose-ash", accent="#B03F63", neutral=(15, 0.007), tertiary=65,
+         moods=["soft", "personal", "journal", "gentle"], dark_first=False, common=False,
+         note="Dusty raspberry rose on ash. Personal and calm; good for journals, habits, health."),
+    dict(id="saffron-charcoal", accent="#F2A20C", neutral=(85, 0.006), tertiary=30,
+         moods=["energetic", "tool", "bold", "night"], dark_first=True, common=False,
+         note="Saffron on warm charcoal. Strongest in dark; the light scheme falls back to a burnt amber."),
+    dict(id="citrus-slate", accent="#E86A10", neutral=(245, 0.012), tertiary=105,
+         moods=["energetic", "crisp", "modern", "playful"], dark_first=False, common=False,
+         note="Tangerine against blue-gray slate neutrals. The neutrals are cool, the accent is not."),
+    dict(id="copper-night", accent="#C07038", neutral=(55, 0.010), tertiary=25,
+         moods=["premium", "night", "warm", "instrument"], dark_first=True, common=False,
+         note="Copper on smoky brown. Reads like a physical instrument panel; best dark-first."),
+    dict(id="mulberry-linen", accent="#8D2D63", neutral=(350, 0.008), tertiary=90,
+         moods=["expressive", "fashion", "soft", "editorial"], dark_first=False, common=False,
+         note="Mulberry magenta on linen with a gold support tone. Expressive without the usual lavender."),
+    dict(id="mono-orange", accent="#F0501A", neutral=(0, 0.002), tertiary=None,
+         moods=["technical", "brutalist", "minimal", "bold"], dark_first=False, common=False,
+         note="True-gray neutrals and one signal orange. Use the accent for one thing per screen."),
+    dict(id="lemon-ink", accent="#E8D21D", neutral=(100, 0.004), tertiary=None,
+         moods=["technical", "night", "bold", "playful"], dark_first=True, common=False,
+         note="Lemon on ink. Dark-first; in light the accent becomes an olive-gold used only for emphasis."),
+    dict(id="lime-graphite", accent="#B4D32A", neutral=(130, 0.004), tertiary=None,
+         moods=["tech", "night", "fresh", "technical"], dark_first=True, common=False,
+         note="Acid lime on graphite. Sharp and a little odd; keep it to small touches."),
+    # --- families that need extra care (kept for brands that require them) ---
+    dict(id="petrol-sand", accent="#1F6E78", neutral=(85, 0.012), tertiary=45,
+         moods=["calm", "trust", "warm", "clear"], dark_first=False, common=True,
+         note="If teal is required: dark petrol on warm sand, copper support tone. Avoid mint and cyan."),
+    dict(id="cobalt-bone", accent="#2A4BC8", neutral=(90, 0.010), tertiary=50,
+         moods=["trust", "clear", "editorial", "finance"], dark_first=False, common=True,
+         note="If blue is required: saturated cobalt on warm bone, orange support tone. Not a default indigo."),
+    dict(id="moss-parchment", accent="#587A34", neutral=(95, 0.014), tertiary=70,
+         moods=["natural", "calm", "earthy", "garden"], dark_first=False, common=True,
+         note="If green is required: moss, not emerald, on parchment with an ochre support tone."),
+    dict(id="aubergine-cream", accent="#5A2B5E", neutral=(85, 0.010), tertiary=80,
+         moods=["rich", "expressive", "calm", "premium"], dark_first=False, common=True,
+         note="If purple is required: deep aubergine on cream with a saffron support tone. No lavender, no gradients."),
+]
+
+# fonts: Google Fonts family names (OFL) plus a system fallback class so Type.kt compiles with no extra files.
+# scale: ratio for title..display sizes (1.2 compact, 1.28 dramatic). tracking_* in em.
+DIRECTIONS = [
+    dict(
+        id="editorial-quiet", name="Editorial quiet",
+        summary="A printed page: serif display, generous margins, hairline rules instead of boxes.",
+        archetype="vermilion-paper", alternates=["oxblood-bone", "mulberry-linen"],
+        fonts=dict(display="Fraunces", text="Instrument Sans", mono=None,
+                   display_fallback="Serif", text_fallback="SansSerif", mono_fallback="Monospace"),
+        type=dict(base=16, scale=1.25, display_weight="Normal", headline_weight="Normal", title_weight="Medium",
+                  tracking_display=-0.015, tracking_label=0.04),
+        radii=(2, 4, 8, 12, 16), density="airy", screen_margin=24,
+        motion=dict(quick=140, standard=240, emphasized=360, damping=0.9, stiffness="MediumLow", press=0.99),
+        layout=["Large title that collapses on scroll; titles left-aligned on a strong left edge",
+                "Hairline rules (1dp outlineVariant) separate sections instead of cards",
+                "Small label above each section in secondary text with extra tracking (apply .uppercase() to the string)",
+                "One wide column with generous vertical rhythm; images cropped hard to a fixed aspect ratio"],
+        signature=["Section header = short rule + label + count, repeated everywhere",
+                   "Primary action is a text-weight link with an arrow icon, not a filled button, except on the final step",
+                   "Numerals set in the display face when they are the point of the screen"],
+        avoid=["Filled tonal cards for every group", "Icons in circles", "Bold body text"],
+    ),
+    dict(
+        id="ledger-utility", name="Ledger utility",
+        summary="A well-kept ledger: dense, aligned, tabular numerals, status shown as small tags.",
+        archetype="ochre-graphite", alternates=["saffron-charcoal", "mono-orange"],
+        fonts=dict(display="IBM Plex Sans", text="IBM Plex Sans", mono="IBM Plex Mono",
+                   display_fallback="SansSerif", text_fallback="SansSerif", mono_fallback="Monospace"),
+        type=dict(base=15, scale=1.2, display_weight="SemiBold", headline_weight="SemiBold", title_weight="SemiBold",
+                  tracking_display=-0.01, tracking_label=0.02),
+        radii=(2, 4, 6, 8, 12), density="dense", screen_margin=16,
+        motion=dict(quick=100, standard=170, emphasized=250, damping=1.0, stiffness="Medium", press=0.99),
+        layout=["Rows 44-56dp tall with a right-aligned value column in the mono face",
+                "Sticky section headers with a thin top rule",
+                "Inline row actions (swipe or trailing icon) instead of detail screens for simple edits",
+                "Status as a small tag: 8dp dot + word, never color alone"],
+        signature=["Monospaced tabular figures aligned on the decimal point",
+                   "A pinned summary strip at the top (totals) that stays while the list scrolls",
+                   "Keyboard-first forms: next/done actions wired on every field"],
+        avoid=["Big hero images", "Rounded pill buttons everywhere", "Decorative empty-state art"],
+    ),
+    dict(
+        id="soft-tactile", name="Soft tactile",
+        summary="Warm and physical: rounded forms, layered tonal surfaces, springy press feedback.",
+        archetype="clay-sand", alternates=["rose-ash", "citrus-slate"],
+        fonts=dict(display="Bricolage Grotesque", text="Figtree", mono=None,
+                   display_fallback="SansSerif", text_fallback="SansSerif", mono_fallback="Monospace"),
+        type=dict(base=16, scale=1.25, display_weight="SemiBold", headline_weight="SemiBold", title_weight="SemiBold",
+                  tracking_display=-0.01, tracking_label=0.0),
+        radii=(10, 16, 22, 28, 36), density="balanced", screen_margin=20,
+        motion=dict(quick=120, standard=220, emphasized=320, damping=0.7, stiffness="Medium", press=0.96),
+        layout=["Content grouped into 2-3 tonal containers per screen, not one card per row",
+                "Primary action is a large pill or extended FAB anchored in the thumb zone",
+                "Chunky toggles and sliders (track height 12-16dp)",
+                "Greeting or context line in the app bar only when it carries real information"],
+        signature=["Every pressable element scales to 0.96 with a spring and a soft haptic tick",
+                   "Selected state changes the container shape (rounder) as well as its color",
+                   "Counters and totals animate with AnimatedContent, digit by digit"],
+        avoid=["Stacked shadows", "Gradients on buttons", "Mixing sharp and pillow shapes without a rule"],
+    ),
+    dict(
+        id="poster-bold", name="Poster bold",
+        summary="Big type, color blocking, hard edges. Few elements, each one loud.",
+        archetype="mono-orange", alternates=["citrus-slate", "vermilion-paper", "lemon-ink"],
+        fonts=dict(display="Archivo", text="Hanken Grotesk", mono=None,
+                   display_fallback="SansSerif", text_fallback="SansSerif", mono_fallback="Monospace"),
+        type=dict(base=16, scale=1.28, display_weight="Bold", headline_weight="Bold", title_weight="SemiBold",
+                  tracking_display=-0.03, tracking_label=0.02),
+        radii=(0, 2, 4, 8, 12), density="balanced", screen_margin=20,
+        motion=dict(quick=100, standard=180, emphasized=260, damping=0.85, stiffness="MediumHigh", press=0.98),
+        layout=["One full-bleed color block per screen (header or hero), the rest stays neutral",
+                "Display-size numbers or words as the main visual; no stock imagery",
+                "Edge-to-edge dividers, hard corners, thick 2dp rules for emphasis",
+                "Short copy; verbs in the headline"],
+        signature=["Oversized number or word that bleeds off one edge",
+                   "Primary button is a full-width block fixed to the bottom edge",
+                   "Section transitions slide the color block rather than crossfade"],
+        avoid=["Soft shadows", "More than one color block per screen", "Thin light-weight type"],
+    ),
+    dict(
+        id="night-instrument", name="Night instrument",
+        summary="Dark-first control panel: monospaced readouts, hairline outlines, a single warm light.",
+        archetype="copper-night", alternates=["saffron-charcoal", "lime-graphite", "lemon-ink"],
+        fonts=dict(display="JetBrains Mono", text="Instrument Sans", mono="JetBrains Mono",
+                   display_fallback="Monospace", text_fallback="SansSerif", mono_fallback="Monospace"),
+        type=dict(base=15, scale=1.2, display_weight="Medium", headline_weight="Medium", title_weight="Medium",
+                  tracking_display=-0.02, tracking_label=0.06),
+        radii=(2, 4, 6, 8, 12), density="dense", screen_margin=16,
+        motion=dict(quick=90, standard=160, emphasized=240, damping=1.0, stiffness="MediumHigh", press=0.99),
+        layout=["Dark-first: design dark, then derive light",
+                "Hairline outlines (1dp) define panels; no fills brighter than surfaceContainerHigh",
+                "Readouts: big mono value, small label above, unit in secondary text",
+                "Status as a small LED dot plus a word"],
+        signature=["Values tick (AnimatedContent) instead of cross-fading",
+                   "The accent is the only warm light on the screen: active state, focus, primary action",
+                   "A faint grid or rule pattern in empty areas, made from outlineVariant"],
+        avoid=["Glow effects", "Rounded pill shapes", "Pure black backgrounds"],
+    ),
+    dict(
+        id="paper-notebook", name="Paper notebook",
+        summary="A well-used notebook: serif text, warm paper, marker-style emphasis, margin notes.",
+        archetype="oxblood-bone", alternates=["rose-ash", "mulberry-linen"],
+        fonts=dict(display="Young Serif", text="Literata", mono=None,
+                   display_fallback="Serif", text_fallback="Serif", mono_fallback="Monospace"),
+        type=dict(base=17, scale=1.2, display_weight="Normal", headline_weight="Normal", title_weight="SemiBold",
+                  tracking_display=-0.01, tracking_label=0.02),
+        radii=(4, 6, 10, 14, 20), density="airy", screen_margin=24,
+        motion=dict(quick=140, standard=250, emphasized=380, damping=0.85, stiffness="MediumLow", press=0.99),
+        layout=["Reading column capped at 600dp on tablets; body text 17sp with 1.55 line height",
+                "Dates and metadata sit in a narrow left margin column when width allows",
+                "Dividers look like ruled lines; the top bar has no fill",
+                "Highlights use a translucent accent background behind text, like a marker"],
+        signature=["Marker-style highlight for the selected or searched text",
+                   "Entries show a small hand-set date block (day number large, month small)",
+                   "Tabs as index-card edges instead of underlines"],
+        avoid=["Sans-serif body text", "Neon accents", "Dense toolbars"],
+    ),
+]
+
+
+def archetype(aid):
+    for a in ARCHETYPES:
+        if a["id"] == aid:
+            return a
+    raise KeyError(aid)
+
+
+def direction(did):
+    for d in DIRECTIONS:
+        if d["id"] == did:
+            return d
+    raise KeyError(did)
